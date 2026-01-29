@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Serviços de Design & Formação</title>
+  <style>
+    :root {
+      --roxo: #4b2b82;
+      --roxo-escuro: #341d5c;
+      --amarelo: #ffcc33;
+      --branco: #ffffff;
+      --cinza-claro: #f5f5f5;
+      --texto: #fdfdfd;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: var(--roxo);
+      color: var(--texto);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(52, 29, 92, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.05em;
+    }
+
+    .logo span {
+      color: var(--amarelo);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    nav li a {
+      padding-bottom: 0.15rem;
+      border-bottom: 2px solid transparent;
+    }
+
+    nav li a:hover {
+      border-color: var(--amarelo);
+    }
+
+    .hero {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3.5rem 1rem 3rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2rem, 3vw, 2.6rem);
+      margin-bottom: 1rem;
+    }
+
+    .hero-text h1 span {
+      color: var(--amarelo);
+    }
+
+    .hero-text p {
+      max-width: 520px;
+      font-size: 0.98rem;
+      opacity: 0.95;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .badge {
+      background: rgba(0, 0, 0, 0.18);
+      border-radius: 999px;
+      padding: 0.35rem 0.8rem;
+      font-size: 0.78rem;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.7rem 1.4rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      gap: 0.4rem;
+    }
+
+    .btn-primary {
+      background: var(--amarelo);
+      color: #2b1a4a;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--branco);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .btn-outline:hover {
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    .hero-note {
+      margin-top: 0.75rem;
+      font-size: 0.8rem;
+      opacity: 0.8;
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at top left, #5d36a8, #2a163f);
+      border-radius: 1.5rem;
+      padding: 1.75rem 1.5rem;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .hero-card h2 {
+      font-size: 1.1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-card p {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-card-list {
+      list-style: none;
+      font-size: 0.88rem;
+      display: grid;
+      gap: 0.4rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-card-list li::before {
+      content: "✔";
+      color: var(--amarelo);
+      margin-right: 0.4rem;
+    }
+
+    .hero-card-footer {
+      font-size: 0.8rem;
+      opacity: 0.85;
+    }
+
+    .section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2.5rem 1rem;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      opacity: 0.85;
+      margin-bottom: 1.75rem;
+      max-width: 600px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: rgba(0, 0, 0, 0.18);
+      border-radius: 1.1rem;
+      padding: 1.4rem 1.3rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+    }
+
+    .card-title {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .card-tag {
+      font-size: 0.7rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(255, 204, 51, 0.12);
+      color: var(--amarelo);
+      border: 1px solid rgba(255, 204, 51, 0.4);
+    }
+
+    .card p {
+      font-size: 0.86rem;
+      opacity: 0.9;
+      margin-bottom: 0.75rem;
+    }
+
+    .card ul {
+      list-style: none;
+      font-size: 0.85rem;
+      display: grid;
+      gap: 0.35rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .card ul li::before {
+      content: "•";
+      color: var(--amarelo);
+      margin-right: 0.4rem;
+    }
+
+    .card-footer {
+      font-size: 0.78rem;
+      opacity: 0.8;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    .step {
+      background: rgba(0, 0, 0, 0.18);
+      border-radius: 1rem;
+      padding: 1rem 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.86rem;
+    }
+
+    .step-number {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--amarelo);
+      color: #2b1a4a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.8rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .step-title {
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 1.75rem;
+      align-items: flex-start;
+    }
+
+    .about-highlight {
+      background: rgba(0, 0, 0, 0.18);
+      border-radius: 1rem;
+      padding: 1.1rem 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.86rem;
+    }
+
+    .about-highlight ul {
+      list-style: none;
+      margin-top: 0.5rem;
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .about-highlight li::before {
+      content: "★";
+      color: var(--amarelo);
+      margin-right: 0.35rem;
+    }
+
+    .testimonials-placeholder {
+      font-size: 0.85rem;
+      opacity: 0.8;
+      border-radius: 1rem;
+      border: 1px dashed rgba(255, 255, 255, 0.3);
+      padding: 1rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 1.75rem;
+      align-items: flex-start;
+    }
+
+    .contact-info {
+      font-size: 0.9rem;
+    }
+
+    .contact-info p {
+      margin-bottom: 0.75rem;
+      max-width: 420px;
+    }
+
+    .contact-list {
+      list-style: none;
+      display: grid;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .contact-list li span {
+      font-weight: 600;
+      color: var(--amarelo);
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    form {
+      background: rgba(0, 0, 0, 0.18);
+      border-radius: 1rem;
+      padding: 1.2rem 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.86rem;
+    }
+
+    .form-group {
+      margin-bottom: 0.75rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.25rem;
+      font-size: 0.8rem;
+      opacity: 0.9;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 0.55rem 0.6rem;
+      border-radius: 0.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(0, 0, 0, 0.25);
+      color: var(--branco);
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      margin-top: 2rem;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.2rem 1rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      opacity: 0.85;
+    }
+
+    .footer-inner span {
+      color: var(--amarelo);
+    }
+
+    @media (max-width: 800px) {
+      .hero,
+      .about,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 2.5rem;
+      }
+
+      nav ul {
+        display: none;
+      }
+
+      header {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <div class="logo">SERVIÇOS <span>DESIGN & FORMAÇÃO</span></div>
+      <nav>
+        <ul>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#como-funciona">Como funciona</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Serviços de <span>Design & Formação</span></h1>
+        <p>
+          Oferecemos soluções criativas e académicas para si e para o seu negócio:
+          desde identidade visual profissional até apoio em trabalhos científicos e serviços de informática.
+        </p>
+
+        <div class="hero-badges">
+          <div class="badge">Design Gráfico</div>
+          <div class="badge">Trabalhos Académicos</div>
+          <div class="badge">Formação em Informática</div>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://wa.me/258848287214" target="_blank" rel="noopener">
+            Falar no WhatsApp
+          </a>
+          <a class="btn btn-outline" href="#servicos">
+            Ver todos os serviços
+          </a>
+        </div>
+
+        <p class="hero-note">
+          Atendemos estudantes, empreendedores, pequenas empresas e profissionais que procuram qualidade e confiança.
+        </p>
+      </div>
+
+      <aside class="hero-card">
+        <h2>Precisa de apoio já hoje?</h2>
+        <p>
+          Envie a sua ideia ou o seu trabalho e receba orientação, propostas de design e prazos claros.
+        </p>
+        <ul class="hero-card-list">
+          <li>Criação de logotipos e materiais publicitários</li>
+          <li>Formatação e revisão de TCC, artigos e relatórios</li>
+          <li>Instalação de softwares e formatação de computador</li>
+        </ul>
+        <div class="hero-card-footer">
+          Contacto rápido:<br />
+          <strong>+258 84 828 7214</strong> | <strong>86 832 6651</strong>
+        </div>
+      </aside>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section id="servicos" class="section">
+      <h2 class="section-title">Serviços</h2>
+      <p class="section-subtitle">
+        Combine criatividade, organização e suporte técnico num só lugar. Veja como podemos apoiar o seu projeto,
+        estudo ou negócio.
+      </p>
+
+      <div class="services-grid">
+        <!-- Design Gráfico -->
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title">Design Gráfico</h3>
+            <span class="card-tag">Imagem Profissional</span>
+          </div>
+          <p>
+            Desenvolvemos materiais visuais que comunicam a identidade do seu negócio com clareza e impacto.
+          </p>
+          <ul>
+            <li>Criação de logotipos</li>
+            <li>Cartazes publicitários</li>
+            <li>Cartões de visita</li>
+            <li>Menus de restaurantes</li>
+          </ul>
+          <div class="card-footer">
+            Ideal para quem quer fortalecer a marca, atrair clientes e comunicar com mais profissionalismo.
+          </div>
+        </article>
+
+        <!-- Trabalhos Académicos -->
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title">Trabalhos Académicos</h3>
+            <span class="card-tag">Apoio Académico</span>
+          </div>
+          <p>
+            Apoio na estruturação, formatação e organização de trabalhos científicos, respeitando normas académicas.
+          </p>
+          <ul>
+            <li>Trabalhos de Conclusão de Curso (TCC)</li>
+            <li>Artigos científicos</li>
+            <li>Relatórios e projetos</li>
+          </ul>
+          <div class="card-footer">
+            Foco em clareza, apresentação e formatação adequada para submissão em instituições de ensino.
+          </div>
+        </article>
+
+        <!-- Outros Serviços -->
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title">Outros Serviços</h3>
+            <span class="card-tag">Suporte Técnico</span>
+          </div>
+          <p>
+            Suporte em informática para quem precisa aprender, organizar o computador ou instalar ferramentas essenciais.
+          </p>
+          <ul>
+            <li>Explicação de informática básica</li>
+            <li>Instalação de softwares</li>
+            <li>Formatação de computador</li>
+            <li>Suporte personalizado e muito mais</li>
+          </ul>
+          <div class="card-footer">
+            Perfeito para iniciantes, estudantes e profissionais que querem trabalhar com mais segurança e eficiência.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- COMO FUNCIONA -->
+    <section id="como-funciona" class="section">
+      <h2 class="section-title">Como funciona</h2>
+      <p class="section-subtitle">
+        O processo é simples e pensado para facilitar a sua vida. Em poucos passos, alinhamos a sua necessidade
+        e entregamos o resultado combinado.
+      </p>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-title">Contato</div>
+          <p>
+            Fale connosco por WhatsApp ou ligação, explique o que precisa e envie materiais, se tiver.
+          </p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-title">Planeamento</div>
+          <p>
+            Definimos prazos, formato de entrega e detalhes do serviço (design, trabalho académico ou suporte técnico).
+          </p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-title">Entrega</div>
+          <p>
+            Recebe o trabalho ou material pronto, com possibilidade de ajustes conforme o combinado.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre" class="section">
+      <h2 class="section-title">Sobre os serviços</h2>
+      <p class="section-subtitle">
+        Unimos experiência em design, formação e apoio académico para oferecer soluções completas, com atenção ao detalhe
+        e foco em resultados.
+      </p>
+
+      <div class="about">
+        <div>
+          <p style="font-size:0.9rem; opacity:0.9; margin-bottom:0.75rem;">
+            O objetivo é facilitar a sua jornada, seja na construção da sua marca, na conclusão de um trabalho académico
+            ou na organização do seu computador. Cada serviço é pensado de forma personalizada, de acordo com a sua realidade.
+          </p>
+          <p style="font-size:0.9rem; opacity:0.9;">
+            Trabalhamos com comunicação clara, prazos definidos e acompanhamento próximo, para que se sinta seguro em cada etapa.
+          </p>
+        </div>
+
+        <aside class="about-highlight">
+          <strong>Diferenciais:</strong>
+          <ul>
+            <li>Atendimento personalizado e humanizado</li>
+            <li>Foco em qualidade visual e académica</li>
+            <li>Explicações simples, ideais para iniciantes</li>
+            <li>Flexibilidade para ajustar conforme a sua necessidade</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TESTEMUNHOS (placeholder) -->
+    <section class="section">
+      <h2 class="section-title">Depoimentos</h2>
+      <p class="section-subtitle">
+        Em breve, partilharemos aqui a experiência de clientes que já confiaram nos nossos serviços.
+      </p>
+      <div class="testimonials-placeholder">
+        Espaço reservado para depoimentos de estudantes, empreendedores e profissionais que utilizaram os serviços
+        de design, trabalhos académicos e suporte em informática.
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="section">
+      <h2 class="section-title">Contacto</h2>
+      <p class="section-subtitle">
+        Pronto para começar ou tem dúvidas? Envie uma mensagem, ligue ou fale connosco pelo WhatsApp.
+      </p>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p>
+            Responderemos o mais rápido possível, alinhando a sua necessidade e apresentando a melhor forma de avançar
+            com o seu projeto ou trabalho.
+          </p>
+
+          <ul class="contact-list">
+            <li><span>Telefone:</span> <a href="tel:+258848287214">+258 84 828 7214</a></li>
+            <li><span>Telefone:</span> <a href="tel:+258868326651">+258 86 832 6651</a></li>
+            <li><span>WhatsApp:</span> <a href="https://wa.me/258848287214" target="_blank" rel="noopener">Clique para falar</a></li>
+          </ul>
+
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="https://wa.me/258848287214" target="_blank" rel="noopener">
+              Enviar mensagem no WhatsApp
+            </a>
+            <a class="btn btn-outline" href="tel:+258848287214">
+              Ligar agora
+            </a>
+          </div>
+        </div>
+
+        <form>
+          <div class="form-group">
+            <label for="nome">Nome</label>
+            <input id="nome" type="text" placeholder="O seu nome" />
+          </div>
+          <div class="form-group">
+            <label for="email">Email (opcional)</label>
+            <input id="email" type="email" placeholder="O seu email" />
+          </div>
+          <div class="form-group">
+            <label for="tipo">Tipo de serviço</label>
+            <input id="tipo" type="text" placeholder="Ex.: Logotipo, TCC, formatação de PC..." />
+          </div>
+          <div class="form-group">
+            <label for="mensagem">Mensagem</label>
+            <textarea id="mensagem" placeholder="Descreva brevemente o que precisa"></textarea>
+          </div>
+          <button type="button" class="btn btn-primary" style="width:100%; justify-content:center;">
+            Enviar (configurar envio depois)
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>© <span>Serviços de Design & Formação</span>. Todos os direitos reservados.</div>
+      <div>Contactos: +258 84 828 7214 | 86 832 6651</div>
+    </div>
+  </footer>
+</body>
+</html>
